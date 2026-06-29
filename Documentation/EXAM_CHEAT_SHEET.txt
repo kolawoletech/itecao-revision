@@ -1,0 +1,442 @@
+═══════════════════════════════════════════════════════════════════════════════
+  BEGINNER C# EXAM CHEAT SHEET
+  Eduvos Beginner C# Final Examination (3 July 2026)
+  LAST-MINUTE REVISION GUIDE
+═══════════════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  1. BASIC SYNTAX & DATA TYPES                                               │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+VARIABLES & TYPES:
+  int age = 25;              // Whole numbers
+  double price = 19.99;      // Decimal numbers
+  string name = "Alice";     // Text
+  bool isActive = true;      // True/False
+  char letter = 'A';         // Single character
+
+COMMON MISTAKE:
+  ❌ int number = "10";      // Type mismatch!
+  ✅ int number = 10;        // Correct
+
+CONST vs readonly:
+  const int MAX = 100;       // Compile-time, cannot change
+  readonly string name;      // Runtime, set once in constructor
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  2. OPERATORS                                                               │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+ARITHMETIC:           COMPARISON:          LOGICAL:
+  + - * / %           == != < > <= >=      && || !
+
+ASSIGNMENT:
+  = += -= *= /= %=
+
+COMMON MISTAKES:
+  ❌ if(x = 5)        // Assignment, not comparison!
+  ✅ if(x == 5)       // Correct comparison
+
+  ❌ if(x < y < z)    // Chained comparisons don't work
+  ✅ if(x < y && y < z)  // Use && instead
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  3. CONTROL FLOW                                                            │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+IF-ELSE:
+  if(condition)
+  {
+      // Code if true
+  }
+  else if(other)
+  {
+      // Code if other true
+  }
+  else
+  {
+      // Code if none true
+  }
+
+SWITCH:
+  switch(value)
+  {
+      case 1:
+          // Code for 1
+          break;  // MUST have break!
+      default:
+          // Code if no case matches
+          break;
+  }
+
+LOOPS:
+  for(int i = 0; i < 10; i++)      // Fixed iterations
+  {
+      // Loop body
+  }
+
+  while(condition)                  // Unknown iterations
+  {
+      // Loop body
+  }
+
+  foreach(var item in list)         // Iterate through collection
+  {
+      // item is each element
+  }
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  4. STRINGS                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+COMMON METHODS:
+  string s = "Hello World";
+  s.Length              // 11
+  s.ToUpper()           // "HELLO WORLD"
+  s.ToLower()           // "hello world"
+  s.Contains("World")   // true
+  s.StartsWith("Hello") // true
+  s.EndsWith("d")       // true
+  s.Substring(0, 5)     // "Hello"
+  s.Replace("World", "C#")  // "Hello C#"
+  s.Trim()              // Remove spaces from start/end
+  s.Split(' ')          // Split into array
+  s.IndexOf("o")        // 4 (position of first 'o')
+
+STRING COMPARISON:
+  string a = "hello";
+  string b = "hello";
+  a == b                // true (value comparison)
+  a.Equals(b)           // true (always use for strings)
+  a.Equals(b, StringComparison.OrdinalIgnoreCase)  // Case-insensitive
+
+STRING FORMAT:
+  string.Format("Hello {0}, you are {1}", name, age)
+  $"Hello {name}, you are {age}"  // C# 6+ interpolation
+
+STRING CONCATENATION:
+  string result = "Hello " + "World";
+  string result = string.Concat("Hello", "World");
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  5. ARRAYS & COLLECTIONS                                                    │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+ARRAYS:
+  int[] numbers = new int[5];           // Array of 5 elements
+  int[] numbers = { 1, 2, 3, 4, 5 };    // Initialise with values
+  numbers[0] = 10;                      // Access by index
+  int length = numbers.Length;          // Get length
+
+  for(int i = 0; i < numbers.Length; i++)
+      Console.WriteLine(numbers[i]);
+
+LIST (PREFERRED):
+  List<int> numbers = new List<int>();
+  numbers.Add(5);                       // Add to end
+  numbers.Remove(5);                    // Remove first occurrence
+  numbers.RemoveAt(0);                  // Remove at index
+  numbers.Clear();                      // Remove all
+  bool has5 = numbers.Contains(5);      // Check if contains
+  int count = numbers.Count;            // Get count
+  int first = numbers[0];               // Access by index
+
+STACK (LIFO - Last In First Out):
+  Stack<string> stack = new Stack<string>();
+  stack.Push("a");                      // Add to top
+  string top = stack.Pop();             // Remove and return top
+  string peek = stack.Peek();           // See top without removing
+  int count = stack.Count;              // Get count
+
+  REAL-WORLD: Undo button, browser back button
+
+QUEUE (FIFO - First In First Out):
+  Queue<string> queue = new Queue<string>();
+  queue.Enqueue("a");                   // Add to back
+  string first = queue.Dequeue();       // Remove and return front
+  string peek = queue.Peek();           // See front without removing
+  int count = queue.Count;              // Get count
+
+  REAL-WORLD: Waiting in line, printer queue
+
+DICTIONARY (KEY-VALUE):
+  Dictionary<string, int> ages = new Dictionary<string, int>();
+  ages.Add("Alice", 25);                // Add key-value pair
+  int aliceAge = ages["Alice"];         // Get by key
+  ages["Alice"] = 26;                   // Update value
+  bool hasKey = ages.ContainsKey("Alice");  // Check if key exists
+  ages.Remove("Alice");                 // Remove by key
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  6. OBJECT-ORIENTED PROGRAMMING (OOP)                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+CLASS STRUCTURE:
+  public class Person
+  {
+      // FIELDS (private - internal data)
+      private string _name;
+      private int _age;
+
+      // PROPERTIES (public access with get/set)
+      public string Name
+      {
+          get { return _name; }
+          set { _name = value; }
+      }
+
+      // CONSTRUCTOR (initialise when created with new)
+      public Person(string name, int age)
+      {
+          _name = name;
+          _age = age;
+      }
+
+      // METHOD (behaviour)
+      public void Display()
+      {
+          Console.WriteLine($"{_name} is {_age}");
+      }
+
+      // VIRTUAL METHOD (can be overridden in subclasses)
+      public virtual string GetInfo()
+      {
+          return $"Name: {_name}";
+      }
+  }
+
+INHERITANCE:
+  public class Employee : Person  // Employee IS-A Person
+  {
+      private decimal _salary;
+
+      public Employee(string name, int age, decimal salary)
+          : base(name, age)  // Call parent constructor
+      {
+          _salary = salary;
+      }
+
+      // OVERRIDE parent method
+      public override string GetInfo()
+      {
+          return base.GetInfo() + $"\nSalary: R{_salary}";
+      }
+  }
+
+ENCAPSULATION:
+  ❌ public string name;         // Direct access (BAD)
+  ✅ public string Name { get; set; }  // Property (GOOD)
+
+  BENEFITS: Control access, validate data, add logic
+
+ABSTRACTION:
+  - Hide complex details
+  - Show only what's needed
+  - Example: Button click hides threading details
+
+POLYMORPHISM:
+  Person person = new Employee("John", 30, 50000);
+  person.GetInfo();  // Calls Employee version (override)
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  7. INTERFACES                                                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+INTERFACE (Contract - what methods must exist):
+  public interface IBookable
+  {
+      bool BookTickets(int quantity);
+      bool CancelTickets(int quantity);
+  }
+
+IMPLEMENTING INTERFACE:
+  public class Event : IBookable
+  {
+      public bool BookTickets(int quantity)
+      {
+          // Implementation
+      }
+
+      public bool CancelTickets(int quantity)
+      {
+          // Implementation
+      }
+  }
+
+INTERFACE POLYMORPHISM:
+  IBookable booking = new Event();
+  booking.BookTickets(5);  // Works!
+
+INTERFACE vs ABSTRACT CLASS:
+  Interface: "CAN DO" (capability)
+  Abstract:  "IS A" (relationship)
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  8. DELEGATES & EVENTS (Advanced)                                           │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+DELEGATE (Method pointer):
+  public delegate void MyDelegate(string message);
+
+  void Print(string msg) => Console.WriteLine(msg);
+  MyDelegate del = Print;       // Point to method
+  del("Hello");                 // Call method through delegate
+
+MULTICAST DELEGATE:
+  MyDelegate del = Print;
+  del += Print;                 // Now points to two methods
+  del("Hi");                    // Calls both Print methods
+
+EVENT (Controlled delegate):
+  public event MyDelegate OnBooking;
+
+  // Raise event
+  OnBooking?.Invoke("Booking successful");
+
+  // Subscribe
+  store.OnBooking += MyMethod;
+
+  // Unsubscribe
+  store.OnBooking -= MyMethod;
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  9. EXCEPTION HANDLING                                                      │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+TRY-CATCH-FINALLY:
+  try
+  {
+      // Code that might throw exception
+      int x = int.Parse("abc");  // Exception here!
+  }
+  catch(FormatException ex)
+  {
+      // Handle this specific exception
+      Console.WriteLine("Invalid format: " + ex.Message);
+  }
+  catch(Exception ex)
+  {
+      // Handle any other exception
+  }
+  finally
+  {
+      // Always runs, even if exception
+      Console.WriteLine("Cleanup code");
+  }
+
+THROWING EXCEPTIONS:
+  if(age < 0)
+      throw new ArgumentException("Age cannot be negative");
+
+CUSTOM EXCEPTIONS:
+  public class InsufficientBalanceException : Exception
+  {
+      public InsufficientBalanceException(string message)
+          : base(message) { }
+  }
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  10. WINDOWS FORMS                                                          │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+FORM BASICS:
+  public class LoginForm : Form
+  {
+      public LoginForm()
+      {
+          InitializeComponent();  // Designer initialization
+      }
+
+      private void LoginForm_Load(object sender, EventArgs e)
+      {
+          // Runs when form displays
+      }
+  }
+
+COMMON CONTROLS:
+  Label:       lblTitle.Text = "Hello";
+  TextBox:     string input = txtName.Text;
+  Button:      btnSubmit_Click (event handler)
+  ComboBox:    cmbRole.SelectedItem, cmbRole.Items.Add()
+  ListBox:     lstItems.Items.Add(), lstItems.SelectedIndex
+  DataGridView: dgv.DataSource = myList;
+  MessageBox:  MessageBox.Show("Message", "Title", buttons, icon);
+
+COMMON EVENTS:
+  Load        - Form displays
+  Click       - Button clicked
+  SelectedIndexChanged - ComboBox/ListBox selection changes
+  TextChanged - TextBox text changes
+  KeyPress    - Key pressed
+
+EVENT HANDLER PATTERN:
+  private void btnLogin_Click(object sender, EventArgs e)
+  {
+      // sender = the button
+      // e = event information
+  }
+
+NAMING CONVENTIONS:
+  lblTitle (Label)
+  txtName (TextBox)
+  btnSubmit (Button)
+  cmbRole (ComboBox)
+  lstItems (ListBox)
+  dgvData (DataGridView)
+  pnlMain (Panel)
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  11. COMMON EXAM MISTAKES                                                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+MISTAKE 1: Assignment vs Comparison
+  ❌ if(x = 5)           // = assigns, doesn't compare!
+  ✅ if(x == 5)          // == compares values
+
+MISTAKE 2: String Comparison
+  ❌ if(name = "John")   // VERY wrong!
+  ✅ if(name == "John")  // Correct
+  ✅ if(name.Equals("John"))  // Also correct
+
+MISTAKE 3: Null Reference
+  ❌ string s = null;
+     s.ToUpper();        // NullReferenceException!
+  ✅ if(s != null) { s.ToUpper(); }
+
+MISTAKE 4: Array Index Out of Range
+  ❌ int[] arr = {1,2,3};
+     int x = arr[5];     // No index 5! IndexOutOfRange!
+  ✅ if(index < arr.Length) { arr[index]; }
+
+MISTAKE 5: Foreach with Lists (Read-only)
+  ❌ foreach(var item in list) { item = newValue; }  // Doesn't modify list!
+  ✅ for(int i=0; i<list.Count; i++) { list[i] = newValue; }
+
+MISTAKE 6: Break Statement
+  ❌ switch(x)
+     {
+         case 1: // code
+                 // Missing break! Falls through!
+         case 2: // code
+     }
+  ✅ Always include break after each case (unless intentional fallthrough)
+
+MISTAKE 7: Method Signature
+  ❌ void MyMethod { }     // Missing ()
+  ✅ void MyMethod() { }   // Correct
+
+MISTAKE 8: Delegate Assignment
+  ❌ MyDelegate d = MyMethod();   // () calls method!
+  ✅ MyDelegate d = MyMethod;     // No (), just assign method
+
+MISTAKE 9: Virtual/Override
+  ❌ public string GetInfo() { }      // No virtual!
+  ✅ public virtual string GetInfo() { }  // Can be overridden
+
+MISTAKE 10: Try-Catch Catching Nothing
+  ❌ catch { }                // Empty catch hides errors!
+  ✅ catch(Exception ex) { Console.WriteLine(ex.Message); }
+
+═══════════════════════════════════════════════════════════════════════════════
+END OF CHEAT SHEET
+═══════════════════════════════════════════════════════════════════════════════

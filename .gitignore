@@ -1,0 +1,14 @@
+# Build results
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio
+.vs/
+*.user
+
+# Rider
+.idea/
+
+# OS files
+Thumbs.db
+.DS_Store
